@@ -1,0 +1,99 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+dist/
+target/
+
+# Gradle files
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration files
+local.properties
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Log files
+*.log
+
+# Android Studio navigation editor temp file
+.navigation/
+
+# Android Studio captures folder
+captures/
+
+# Keystore files
+*.jks
+*.keystore
+
+# External native build folder
+externalNativeBuild/
+.cxx/
+
+# Google Services (e.g. Google Maps API key)
+google-services.json
+
+# Firebase project file
+google-services.json
+
+# Android Profiler
+*.prof
+
+# End-to-end test files
+androidTest/
+test/
+
+# UI test files
+androidTest/
+
+# Temporary files
+.DS_Store
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+
+# ML Kit model files
+*.tflite
+*.lite
+
+# Proguard files
+proguard/
+*.pgcfg
+
+# Unit test coverage
+coverage/
+coverage.ec
+*.coverage
+
+# Cache files
+.cache/
+.gradle/
+
+# Temporary directories
+tmp/
+temp/
+
+# Project specific
+app/src/main/assets/models/
+app/src/main/assets/custom_text_recognition.tflite

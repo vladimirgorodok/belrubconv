@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/navigation_camera"
+        android:icon="@drawable/ic_camera"
+        android:title="@string/camera_scan"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/navigation_converter"
+        android:icon="@drawable/ic_currency_exchange"
+        android:title="@string/currency_converter"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/navigation_update"
+        android:icon="@drawable/ic_update"
+        android:title="Обновления"
+        app:showAsAction="ifRoom" />
+
+</menu>

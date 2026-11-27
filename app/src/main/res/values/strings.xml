@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">BelRubConv</string>
+    <string name="camera_permission_required">Требуется разрешение камеры</string>
+    <string name="currency_converter">Конвертер валют</string>
+    <string name="camera_scan">Сканировать ценник</string>
+    <string name="currency_conversion">Конвертация валют</string>
+    <string name="bel_rub">Белорусский рубль</string>
+    <string name="rus_rub">Российский рубль</string>
+    <string name="enter_amount">Введите сумму</string>
+    <string name="convert">Конвертировать</string>
+    <string name="loading_rate">Загрузка курса...</string>
+    <string name="rate_updated">Курс обновлен</string>
+    <string name="scan_result">Результат сканирования:</string>
+    <string name="updates">Обновления</string>
+    <string name="check_for_updates">Проверить обновления</string>
+    <string name="download_update">Скачать обновление</string>
+    <string name="install_update">Установить обновление</string>
+    <string name="update_available">Доступно обновление</string>
+    <string name="update_required">Обновление обязательно</string>
+    <string name="current_version">Текущая версия</string>
+    <string name="latest_version">Доступная версия</string>
+    <string name="changelog">Список изменений</string>
+    <string name="update_settings">Настройки обновлений</string>
+    <string name="checking_updates">Проверка обновлений...</string>
+    <string name="update_downloaded">Обновление скачано</string>
+    <string name="update_error">Ошибка обновления</string>
+    <string name="network_error">Ошибка сети</string>
+    <string name="server_error">Ошибка сервера</string>
+    <string name="update_success">Обновление установлено успешно</string>
+    <string name="download_completed">Скачивание завершено</string>
+</resources>
