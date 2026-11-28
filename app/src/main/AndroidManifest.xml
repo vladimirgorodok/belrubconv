@@ -92,18 +92,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_provider_paths" />
         </provider>
-
-        <!-- Notification Service -->
-        <service
-            android:name=".service.NotificationService"
-            android:enabled="true"
-            android:exported="false" />
-
-        <!-- Settings Service -->
-        <service
-            android:name=".service.SettingsService"
-            android:enabled="true"
-            android:exported="false" />
     </application>
 
     <!-- Permissions to be granted at runtime -->
