@@ -65,7 +65,7 @@ object TextProcessingUtils {
     }
     
     fun containsBelarusianCurrency(text: String): Boolean {
-        val belarusianPattern = Pattern.compile("""\b(BYN|руб|р|₽)\b""", Pattern.IGNORE_CASE)
+        val belarusianPattern = Pattern.compile("""\b(BYN|руб|р|₽)\b""", Pattern.CASE_INSENSITIVE)
         return belarusianPattern.matcher(text).find()
     }
 }

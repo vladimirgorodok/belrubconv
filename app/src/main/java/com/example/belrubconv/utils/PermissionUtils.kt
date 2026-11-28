@@ -20,7 +20,8 @@ object PermissionUtils {
     fun requestCameraPermission(fragment: Fragment): ActivityResultLauncher<String> {
         return fragment.registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
             if (isGranted) {
-                CameraUtils.startCamera(fragment)
+                val cameraUtils = CameraUtils()
+                cameraUtils.startCamera(fragment)
             } else {
                 Logger.warning("Camera permission denied")
             }

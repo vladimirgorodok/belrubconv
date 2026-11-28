@@ -87,28 +87,26 @@ object UpdateHelper {
             connection.connect()
 
             val inputStream = connection.inputStream
-            val reader = inputStream.bufferedReader()
-            val json = reader.readText()
-            reader.close()
+            val json = inputStream.bufferedReader().readText()
 
-            val reader2 = com.google.gson.stream.JsonReader(reader.bufferedReader())
-            reader2.beginObject()
+            val reader = com.google.gson.stream.JsonReader(com.google.gson.stream.JsonReader(java.io.StringReader(json)))
+            reader.beginObject()
             var version = "unknown"
             var downloadUrl = ""
             var changelog = ""
             var forceUpdate = "false"
-            while (reader2.hasNext()) {
-                val name = reader2.nextName()
+            while (reader.hasNext()) {
+                val name = reader.nextName()
                 when (name) {
-                    "version" -> version = reader2.nextString()
-                    "download_url" -> downloadUrl = reader2.nextString()
-                    "changelog" -> changelog = reader2.nextString()
-                    "force_update" -> forceUpdate = reader2.nextString()
-                    else -> reader2.skipValue()
+                    "version" -> version = reader.nextString()
+                    "download_url" -> downloadUrl = reader.nextString()
+                    "changelog" -> changelog = reader.nextString()
+                    "force_update" -> forceUpdate = reader.nextString()
+                    else -> reader.skipValue()
                 }
             }
-            reader2.endObject()
-            reader2.close()
+            reader.endObject()
+            reader.close()
 
             Log.d(TAG, "Version: $version, URL: $downloadUrl")
 

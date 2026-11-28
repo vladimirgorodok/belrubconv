@@ -13,8 +13,8 @@ class UpdateService : JobService() {
         updateManager = UpdateManager(applicationContext)
     }
 
-    override fun onStartJob(jobId: Int): Boolean {
-        Logger.info("UpdateService running, jobId: $jobId")
+    override fun onStartJob(params: JobParameters?): Boolean {
+        Logger.info("UpdateService running")
 
         val prefs = UpdatePreferencesManager(applicationContext)
         val lastCheck = prefs.getLastUpdateTime()
@@ -22,7 +22,7 @@ class UpdateService : JobService() {
 
         // Check if enough time has passed since last check
         if (now - lastCheck < UpdateManager.UPDATE_CHECK_INTERVAL) {
-            jobFinished(null, false)
+            jobFinished(params, false)
             return false
         }
 
@@ -38,7 +38,7 @@ class UpdateService : JobService() {
         // Update last check time
         prefs.saveLastUpdateTime(now)
 
-        jobFinished(null, false)
+        jobFinished(params, false)
         return true
     }
 
@@ -47,14 +47,12 @@ class UpdateService : JobService() {
         return false
     }
 
-    override fun onInterrupt() {
-        Logger.info("UpdateService interrupted")
+    override fun onStartCommand(params: JobParameters?, wantsReschedule: Boolean) {
+        Logger.info("UpdateService start command")
+        onStartJob(params)
     }
 
-    @Suppress("DEPRECATION")
-    private fun jobFinished(params: JobParameters?, wantsReschedule: Boolean) {
-        if (params != null) {
-            jobFinished(params, wantsReschedule)
-        }
+    fun scheduleUpdate(params: JobParameters?) {
+        onStartJob(params)
     }
 }

@@ -44,7 +44,7 @@ class UpdatePreferencesManager(context: Context) {
     }
 
     fun addUpdateEvent(message: String) {
-        val history = getUpdateHistory()
+        val history = getUpdateHistory().toMutableList()
         history.add(
             "${DateUtils.formatDateTime(java.util.Date(System.currentTimeMillis()))}: $message"
         )
