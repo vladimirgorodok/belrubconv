@@ -1,4 +1,4 @@
-name: Build and Publish APK
+name: Сборка и публикация APK
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: 'Build type'
+        description: 'Тип сборки'
         required: true
         default: 'release'
         type: choice
@@ -15,7 +15,7 @@ on:
           - debug
           - release
       sign_apk:
-        description: 'Sign the APK'
+        description: 'Подписать APK'
         required: false
         default: false
         type: boolean
@@ -30,14 +30,14 @@ env:
 
 jobs:
   validate:
-    name: Validate Project Structure
+    name: Проверка структуры проекта
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       
-      - name: Check project files
+      - name: Проверка файлов проекта
         run: |
-          echo "=== Required Files ==="
+          echo "=== Обязательные файлы ==="
           files=(
             "app/build.gradle.kts"
             "app/src/main/AndroidManifest.xml"
@@ -54,7 +54,7 @@ jobs:
             if [ -f "$f" ]; then
               echo "✓ $f"
             else
-              echo "✗ $f MISSING"
+              echo "✗ $f ОТСУТСТВУЕТ"
               all_ok=false
             fi
           done
@@ -62,10 +62,10 @@ jobs:
             exit 1
           fi
           echo ""
-          echo "All required files present!"
+          echo "Все обязательные файлы на месте!"
 
   build:
-    name: Build APK
+    name: Сборка APK
     needs: validate
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
@@ -73,20 +73,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Setup Java ${{ env.JAVA_VERSION }}
+      - name: Установка Java ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
           cache: 'gradle'
       
-      - name: Setup Android SDK
+      - name: Установка Android SDK
         run: |
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           echo "ANDROID_HOME=$ANDROID_HOME"
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install "build-tools;35.0.0" "platforms;android-36" 2>&1 || true
       
-      - name: Create Gradle init script for Google Maven
+      - name: Настройка Google Maven (init-скрипт)
         run: |
           mkdir -p ~/.gradle/init.d
           cat > ~/.gradle/init.d/plugin-repos.gradle << 'EOF'
@@ -103,9 +103,9 @@ jobs:
               }
           }
           EOF
-          echo "Init script created"
+          echo "Init-скрипт создан"
       
-      - name: Build & sign APK
+      - name: Сборка и подпись APK
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleRelease
@@ -114,25 +114,25 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'belrubconv' }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'belrubconv123' }}
       
-      - name: Find APK
+      - name: Поиск APK
         id: find_apk
         run: |
           APK_PATH=$(find app/build -name "*.apk" -type f 2>/dev/null | head -1)
           echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
           if [ -z "$APK_PATH" ]; then
-            echo "No APK found!" >&2
+            echo "APK не найден!" >&2
             exit 1
           fi
-          echo "Found APK at: $APK_PATH"
+          echo "Найден APK: $APK_PATH"
       
-      - name: Upload APK
+      - name: Загрузка APK (артефакт)
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.APP_NAME }}-${{ github.event.inputs.build_type || 'release' }}.apk
           path: ${{ steps.find_apk.outputs.apk_path }}
           if-no-files-found: error
       
-      - name: Create Release
+      - name: Создание релиза
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
