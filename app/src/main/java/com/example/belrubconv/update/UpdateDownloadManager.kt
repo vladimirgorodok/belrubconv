@@ -42,9 +42,13 @@ class UpdateDownloadManager(private val context: Context) {
     
     fun cancelDownload(downloadId: String) {
         Logger.info("Cancelling download: $downloadId")
-        WorkManager.getInstance(context).cancelWorkById(
-            androidx.work.WorkRequest.fromId(downloadId).get()
-        )
+        val id = try {
+            java.util.UUID.fromString(downloadId)
+        } catch (e: Exception) {
+            Logger.error("Invalid download ID: $downloadId")
+            return
+        }
+        WorkManager.getInstance(context).cancelWorkById(id)
     }
     
     fun getDownloadStatus(downloadId: String): androidx.work.WorkInfo.State? {

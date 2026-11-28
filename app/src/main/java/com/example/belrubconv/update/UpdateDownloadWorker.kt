@@ -7,9 +7,9 @@ import com.example.belrubconv.utils.Logger
 import com.example.belrubconv.utils.NotificationUtils
 
 class UpdateDownloadWorker(
-    context: Context,
+    appContext: Context,
     workerParams: WorkerParameters
-) : Worker(context, workerParams) {
+) : Worker(appContext, workerParams) {
     
     override fun doWork(): Result {
         return try {
@@ -33,7 +33,7 @@ class UpdateDownloadWorker(
             
             // Show completion notification
             NotificationUtils.showRateUpdateNotification(
-                context,
+                appContext,
                 0.0 // Placeholder for actual rate
             )
             
@@ -41,7 +41,7 @@ class UpdateDownloadWorker(
         } catch (e: Exception) {
             Logger.error("Error in download worker", e)
             NotificationUtils.showErrorNotification(
-                context,
+                appContext,
                 "Ошибка скачивания: ${e.message}"
             )
             Result.failure()

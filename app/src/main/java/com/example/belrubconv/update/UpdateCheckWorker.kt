@@ -7,11 +7,11 @@ import com.example.belrubconv.utils.Logger
 import com.example.belrubconv.utils.NotificationUtils
 
 class UpdateCheckWorker(
-    context: Context,
+    appContext: Context,
     workerParams: WorkerParameters
-) : Worker(context, workerParams) {
+) : Worker(appContext, workerParams) {
     
-    private val updateManager = UpdateManager(context)
+    private val updateManager = UpdateManager(appContext)
     
     override fun doWork(): Result {
         return try {
@@ -24,7 +24,7 @@ class UpdateCheckWorker(
                 
                 // Show notification about available update
                 NotificationUtils.showRateUpdateNotification(
-                    context,
+                    appContext,
                     0.0 // Placeholder, would be actual rate in real app
                 )
                 

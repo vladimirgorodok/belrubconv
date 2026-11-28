@@ -54,12 +54,14 @@ object UpdateHelper {
         }
 
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            dataAndType = FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.fileprovider",
-                file
+            setDataAndType(
+                FileProvider.getUriForFile(
+                    context,
+                    "${context.packageName}.fileprovider",
+                    file
+                ),
+                "application/vnd.android.package-archive"
             )
-            type = "application/vnd.android.package-archive"
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
                     Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -94,11 +96,16 @@ object UpdateHelper {
             Log.d(TAG, "Version: ${jsonObject.get("version")?.asString}")
             Log.d(TAG, "Download URL: ${jsonObject.get("download_url")?.asString}")
 
+            val version = jsonObject.get("version")?.takeIf { it.isJsonPrimitive }?.asString ?: "unknown"
+            val downloadUrl = jsonObject.get("download_url")?.takeIf { it.isJsonPrimitive }?.asString ?: ""
+            val changelog = jsonObject.get("changelog")?.takeIf { it.isJsonPrimitive }?.asString ?: ""
+            val forceUpdate = jsonObject.get("force_update")?.takeIf { it.isJsonPrimitive }?.asString ?: "false"
+
             mapOf(
-                "version" to jsonObject.get("version")?.asString ?: "unknown",
-                "download_url" to jsonObject.get("download_url")?.asString ?: "",
-                "changelog" to jsonObject.get("changelog")?.asString ?: "",
-                "force_update" to jsonObject.get("force_update")?.asString ?: "false"
+                "version" to version,
+                "download_url" to downloadUrl,
+                "changelog" to changelog,
+                "force_update" to forceUpdate
             )
         } catch (e: Exception) {
             Log.e(TAG, "Error getting update info", e)
