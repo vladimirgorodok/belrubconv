@@ -89,7 +89,7 @@ object UpdateHelper {
             val inputStream = connection.inputStream
             val json = inputStream.bufferedReader().readText()
 
-            val reader = com.google.gson.stream.JsonReader(com.google.gson.stream.JsonReader(java.io.StringReader(json)))
+            val reader = com.google.gson.stream.JsonReader(java.io.StringReader(json))
             reader.beginObject()
             var version = "unknown"
             var downloadUrl = ""

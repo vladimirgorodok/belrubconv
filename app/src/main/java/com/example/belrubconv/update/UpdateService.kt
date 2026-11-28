@@ -47,11 +47,6 @@ class UpdateService : JobService() {
         return false
     }
 
-    override fun onStartCommand(params: JobParameters?, wantsReschedule: Boolean) {
-        Logger.info("UpdateService start command")
-        onStartJob(params)
-    }
-
     fun scheduleUpdate(params: JobParameters?) {
         onStartJob(params)
     }
