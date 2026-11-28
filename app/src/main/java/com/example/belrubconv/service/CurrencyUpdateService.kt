@@ -36,7 +36,7 @@ class CurrencyUpdateService : Service() {
                 // Save rate to preferences or database
                 stopSelf()
             },
-            onError = { error ->
+            onFailure = { error ->
                 Logger.error("Failed to update exchange rate", error)
                 stopSelf()
             }

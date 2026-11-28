@@ -37,7 +37,7 @@ class ExchangeRateWidget : AppWidgetProvider() {
                     updateAppWidget(context, appWidgetManager, appWidgetId, rate)
                 }
             },
-            onError = { error ->
+            onFailure = { error ->
                 Logger.error("Failed to update widget", error)
                 // Show error in widget
                 for (appWidgetId in appWidgetIds) {
