@@ -6,7 +6,12 @@ plugins {
 
 pluginManagement {
     repositories {
-        google()
+        google {
+            mavenContent {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
         gradlePluginPortal()
     }
