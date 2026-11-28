@@ -79,11 +79,29 @@ jobs:
       
       - name: Setup Android SDK
         run: |
-          # Android SDK уже предустановлен на ubuntu-latest
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           echo "ANDROID_HOME=$ANDROID_HOME"
-          # Устанавливаем недостающие компоненты
+          # Обновляем cmdline-tools и устанавливаем компоненты
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install "build-tools;35.0.0" "platforms;android-36" 2>&1 || true
+      
+      - name: Create Gradle init script for Google Maven
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/plugin-repos.gradle << 'EOF'
+          import org.gradle.api.initialization.Settings
+          import org.gradle.api.invocation.Gradle
+          
+          settingsEvaluated { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url 'https://dl.google.com/dl/android/maven2/' }
+                      mavenCentral()
+                      gradlePluginPortal()
+                  }
+              }
+          }
+          EOF
+          echo "Init script created"
       
       - name: Build APK
         run: |
