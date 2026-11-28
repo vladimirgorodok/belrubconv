@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
@@ -107,10 +108,9 @@ class CameraFragment : Fragment() {
     private inner class TextAnalyzer : ImageAnalysis.Analyzer {
         private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
-        @androidx.camera.core.ExperimentalGetImage
-        override fun analyze(imageProxy: ImageAnalysis.ImageProxy) {
+        override fun analyze(imageProxy: ImageProxy) {
             val mediaImage = imageProxy.image
-            if (mediaImage != null && mediaImage is android.media.Image) {
+            if (mediaImage != null) {
                 val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
 
                 textRecognizer.process(image)
