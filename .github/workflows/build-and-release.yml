@@ -107,9 +107,9 @@ jobs:
         run: |
           chmod +x gradlew
           if [ "${{ github.event.inputs.build_type }}" = "debug" ]; then
-            ./gradlew assembleDebug
+            ./gradlew :app:assembleDebug
           else
-            ./gradlew assembleRelease
+            ./gradlew :app:assembleRelease
           fi
       
       - name: Find APK
