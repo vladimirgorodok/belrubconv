@@ -28,7 +28,7 @@
         android:layout_marginTop="20dp"/>
 
     <TextView
-        android:id="@+id/settingsStatusText"
+        android:id="@+id/updateStatusTextView"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Последняя проверка: ---"
@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:text="Автоматические проверки обновлений:"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsStatusText"
+        app:layout_constraintTop_toBottomOf="@id/updateStatusTextView"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="20dp"/>
@@ -129,7 +129,7 @@
         android:layout_marginTop="4dp"/>
 
     <Button
-        android:id="@+id/checkUpdateButton"
+        android:id="@+id/checkUpdatesButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Проверить обновления"
@@ -143,7 +143,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Проверить вручную"
-        app:layout_constraintTop_toBottomOf="@id/checkUpdateButton"
+        app:layout_constraintTop_toBottomOf="@id/checkUpdatesButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="8dp"/>
