@@ -6,14 +6,8 @@ plugins {
 
 pluginManagement {
     repositories {
+        google()
         mavenCentral()
-        maven {
-            name = "Gradle Plugin"
-            url = uri("https://plugins.gradle.org/m2/")
-        }
-        maven {
-            name = "Local Plugin Repo"
-            url = uri("file:///root/gradle-plugin-m2")
-        }
+        gradlePluginPortal()
     }
 }
