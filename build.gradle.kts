@@ -3,14 +3,3 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.0.21" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
 }
-
-pluginManagement {
-    repositories {
-        maven {
-            name = "Google Maven"
-            url = uri("https://dl.google.com/dl/android/maven2/")
-        }
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
