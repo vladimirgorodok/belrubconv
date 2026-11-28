@@ -20,6 +20,9 @@ on:
         default: false
         type: boolean
 
+permissions:
+  contents: write
+
 env:
   APP_NAME: BelRubConv
   ANDROID_SDK_VERSION: '35.0.0'
@@ -29,8 +32,6 @@ jobs:
   validate:
     name: Validate Project Structure
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       
