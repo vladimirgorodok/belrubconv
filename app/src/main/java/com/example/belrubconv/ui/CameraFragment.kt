@@ -110,7 +110,7 @@ class CameraFragment : Fragment() {
         @androidx.camera.core.ExperimentalGetImage
         override fun analyze(imageProxy: ImageAnalysis.ImageProxy) {
             val mediaImage = imageProxy.image
-            if (mediaImage != null) {
+            if (mediaImage != null && mediaImage is android.media.Image) {
                 val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
 
                 textRecognizer.process(image)
