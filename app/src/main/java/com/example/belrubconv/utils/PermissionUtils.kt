@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.example.belrubconv.ui.CameraFragment
+import androidx.fragment.app.Fragment
 
 object PermissionUtils {
     
@@ -18,7 +19,7 @@ object PermissionUtils {
     }
     
     fun requestCameraPermission(fragment: CameraFragment): ActivityResultLauncher<String> {
-        return fragment.registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+        return (fragment as Fragment).registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
             if (isGranted) {
                 CameraUtils.startCamera(fragment)
             } else {
