@@ -36,14 +36,15 @@ jobs:
         run: |
           echo "=== Required Files ==="
           files=(
-            "app/build.gradle"
+            "app/build.gradle.kts"
             "app/src/main/AndroidManifest.xml"
             "app/src/main/java/com/example/belrubconv/MainActivity.kt"
             "app/src/main/java/com/example/belrubconv/update/UpdateManager.kt"
             "app/src/main/java/com/example/belrubconv/update/UpdateActivity.kt"
             "app/src/main/java/com/example/belrubconv/ui/SettingsFragment.kt"
             "app/src/main/java/com/example/belrubconv/widget/ExchangeRateWidget.kt"
-            "settings.gradle"
+            "settings.gradle.kts"
+            "build.gradle.kts"
           )
           all_ok=true
           for f in "${files[@]}"; do
