@@ -1,0 +1,125 @@
+name: Build and Publish APK
+
+on:
+  push:
+    branches: [ main, master, 'release/**' ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'release'
+        type: choice
+        options:
+          - debug
+          - release
+      sign_apk:
+        description: 'Sign the APK'
+        required: false
+        default: false
+        type: boolean
+
+env:
+  APP_NAME: BelRubConv
+  ANDROID_SDK_VERSION: '35.0.0'
+  JAVA_VERSION: '17'
+
+jobs:
+  validate:
+    name: Validate Project Structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check project files
+        run: |
+          echo "=== Required Files ==="
+          files=(
+            "app/build.gradle"
+            "app/src/main/AndroidManifest.xml"
+            "app/src/main/java/com/example/belrubconv/MainActivity.kt"
+            "app/src/main/java/com/example/belrubconv/update/UpdateManager.kt"
+            "app/src/main/java/com/example/belrubconv/update/UpdateActivity.kt"
+            "app/src/main/java/com/example/belrubconv/ui/SettingsFragment.kt"
+            "app/src/main/java/com/example/belrubconv/widget/ExchangeRateWidget.kt"
+            "settings.gradle"
+          )
+          all_ok=true
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              echo "✓ $f"
+            else
+              echo "✗ $f MISSING"
+              all_ok=false
+            fi
+          done
+          if [ "$all_ok" = false ]; then
+            exit 1
+          fi
+          echo ""
+          echo "All required files present!"
+
+  build:
+    name: Build APK
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Java ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          cache: 'gradle'
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: latest
+          accept-licenses: true
+      
+      - name: Install Android dependencies
+        run: |
+          sdkmanager --install "build-tools;35.0.0"
+          sdkmanager --install "platforms;android-36"
+      
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          if [ "${{ github.event.inputs.build_type }}" = "debug" ]; then
+            ./gradlew assembleDebug
+          else
+            ./gradlew assembleRelease
+          fi
+      
+      - name: Find APK
+        id: find_apk
+        run: |
+          APK_PATH=$(find app/build -name "*.apk" -type f 2>/dev/null | head -1)
+          echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found!" >&2
+            exit 1
+          fi
+          echo "Found APK at: $APK_PATH"
+      
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.APP_NAME }}-${{ github.event.inputs.build_type || 'release' }}.apk
+          path: ${{ steps.find_apk.outputs.apk_path }}
+          if-no-files-found: error
+      
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.find_apk.outputs.apk_path }}
+          name: ${{ env.APP_NAME }} ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          draft: false
+          prerelease: false
