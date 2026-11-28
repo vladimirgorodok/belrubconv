@@ -13,6 +13,15 @@ android {
     namespace = "com.example.belrubconv"
     compileSdk = 34
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("belrubconv.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "belrubconv123"
+            keyAlias = System.getenv("KEY_ALIAS") ?: "belrubconv"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "belrubconv123"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.example.belrubconv"
         minSdk = 21
@@ -29,6 +38,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

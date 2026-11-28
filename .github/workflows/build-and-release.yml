@@ -84,7 +84,6 @@ jobs:
         run: |
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
           echo "ANDROID_HOME=$ANDROID_HOME"
-          # Обновляем cmdline-tools и устанавливаем компоненты
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install "build-tools;35.0.0" "platforms;android-36" 2>&1 || true
       
       - name: Create Gradle init script for Google Maven
@@ -106,14 +105,14 @@ jobs:
           EOF
           echo "Init script created"
       
-      - name: Build APK
+      - name: Build & sign APK
         run: |
           chmod +x gradlew
-          if [ "${{ github.event.inputs.build_type }}" = "debug" ]; then
-            ./gradlew :app:assembleDebug
-          else
-            ./gradlew :app:assembleRelease
-          fi
+          ./gradlew :app:assembleRelease
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'belrubconv123' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'belrubconv' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'belrubconv123' }}
       
       - name: Find APK
         id: find_apk
