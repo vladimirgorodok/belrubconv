@@ -1,17 +1,12 @@
-package com.example.belrubconv.update
+package com.example.belrubconv.ui
 
-import android.content.Context
-import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.belrubconv.databinding.FragmentUpdateBinding
-import com.example.belrubconv.utils.Logger
-import kotlinx.coroutines.launch
+import com.example.belrubconv.update.UpdateManager
 
 class UpdateSettingsFragment : Fragment() {
 
@@ -38,7 +33,7 @@ class UpdateSettingsFragment : Fragment() {
             val updateInfo = updateManager.checkForUpdates()
 
             if (updateInfo != null) {
-                binding.updateStatusTextView.text = "Обновление доступно: ${updateInfo.versionName}"
+                binding.updateStatusTextView.text = "Обновление доступно: ${updateInfo.latestVersion.versionName}"
                 binding.updateStatusTextView.visibility = View.VISIBLE
 
                 if (updateInfo.updateAvailable) {
@@ -53,22 +48,19 @@ class UpdateSettingsFragment : Fragment() {
 
         binding.downloadButton.setOnClickListener {
             val updateManager = UpdateManager(requireContext())
-            val latestVersion = updateManager.getLatestVersion()
-            if (latestVersion != null) {
-                updateManager.downloadUpdate(latestVersion)
+            val response = updateManager.checkForUpdates()
+            if (response != null && response.updateAvailable) {
+                updateManager.downloadUpdate(response.latestVersion)
             }
         }
 
         binding.installButton.setOnClickListener {
             val updateManager = UpdateManager(requireContext())
-            val latestVersion = updateManager.getLatestVersion()
-            if (latestVersion != null) {
-                updateManager.installUpdate()
-            }
+            updateManager.installUpdate()
         }
 
         binding.dismissButton.setOnClickListener {
-            requireActivity().onBackPressed()
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
     }
 

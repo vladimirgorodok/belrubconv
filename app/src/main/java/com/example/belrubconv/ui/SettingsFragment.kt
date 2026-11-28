@@ -1,23 +1,18 @@
-package com.example.belrubconv.update
+package com.example.belrubconv.ui
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
-import android.widget.CompoundButton
-import android.widget.Switch
-import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.example.belrubconv.R
 import com.example.belrubconv.databinding.FragmentSettingsBinding
-import com.example.belrubconv.utils.Logger
-import com.example.belrubconv.utils.UpdatePreferencesManager
+import com.example.belrubconv.update.UpdateManager
+import com.example.belrubconv.update.UpdatePreferencesManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SettingsFragment : Fragment() {
 
@@ -35,28 +30,13 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupUI()
-    }
 
-    private fun setupUI() {
-        binding.autoUpdateSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
-            Logger.debug("Auto update: $isChecked")
-            UpdatePreferencesManager(requireContext()).saveAutoUpdateEnabled(isChecked)
-            Toast.makeText(requireContext(), "Автоматические проверки: $isChecked", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.wifiOnlySwitch.setOnCheckedChangeListener { buttonView, isChecked ->
-            Logger.debug("WiFi only update: $isChecked")
-            UpdatePreferencesManager(requireContext()).saveWifiOnlyUpdate(isChecked)
-            Toast.makeText(requireContext(), "Только Wi-Fi: $isChecked", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.manualCheckButton.setOnClickListener {
+        binding.checkUpdatesButton.setOnClickListener {
             checkForUpdates()
         }
 
         binding.dismissButton.setOnClickListener {
-            requireActivity().onBackPressed()
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
     }
 
@@ -67,10 +47,11 @@ class SettingsFragment : Fragment() {
 
         if (now - lastCheck > 86400000) { // 24 hours
             CoroutineScope(Dispatchers.IO).launch {
-                val updateInfo = UpdateManager.checkForUpdates()
-                if (updateInfo != null) {
-                    CoroutineScope(Dispatchers.Main).launch {
-                        binding.updateStatusTextView.text = "Доступно обновление: ${updateInfo.versionName}"
+                val updateManager = UpdateManager(requireContext())
+                val updateInfo = updateManager.checkForUpdates()
+                withContext(Dispatchers.Main) {
+                    if (updateInfo != null && updateInfo.updateAvailable) {
+                        binding.updateStatusTextView.text = "Доступно обновление: ${updateInfo.latestVersion.versionName}"
                         binding.updateStatusTextView.visibility = View.VISIBLE
                     }
                 }

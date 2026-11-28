@@ -7,8 +7,6 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
-import android.text.TextUtils
-import androidx.core.content.FileProvider
 import com.example.belrubconv.BuildConfig
 import com.example.belrubconv.utils.Logger
 import com.example.belrubconv.utils.NotificationUtils
@@ -43,6 +41,8 @@ class UpdateManager(private val context: Context) {
         private const val UPDATE_SERVER_URL = "https://your-update-server.com/api/version"
         private const val APK_FILE_NAME = "BelRubConv.apk"
         private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
+
+        const val UPDATE_CHECK_INTERVAL: Long = 24 * 60 * 60 * 1000L // 24 hours
     }
     
     private val gson = Gson()

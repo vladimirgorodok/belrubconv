@@ -1,18 +1,17 @@
 package com.example.belrubconv.update
 
-import android.content.Context
-import android.content.Intent
-import android.os.Build
-import android.os.PowerManager
-import androidx.work.Constraints
-import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequest
-import androidx.work.WorkManager
+import android.app.job.JobParameters
+import android.app.job.JobService
 import com.example.belrubconv.utils.Logger
 
-class UpdateService : android.app.JobService() {
+class UpdateService : JobService() {
 
-    private var lastCheckTime: Long = 0L
+    private lateinit var updateManager: UpdateManager
+
+    override fun onCreate() {
+        super.onCreate()
+        updateManager = UpdateManager(applicationContext)
+    }
 
     override fun onStartJob(jobId: Int): Boolean {
         Logger.info("UpdateService running, jobId: $jobId")
@@ -23,34 +22,39 @@ class UpdateService : android.app.JobService() {
 
         // Check if enough time has passed since last check
         if (now - lastCheck < UpdateManager.UPDATE_CHECK_INTERVAL) {
-            JobCompletion(jobId).run {
-                finish()
-                return false
-            }
+            jobFinished(null, false)
             return false
         }
 
         // Check for updates
-        UpdateManager.checkForUpdates()
-        val updateCheckResult = UpdateManager.checkForUpdates()
+        val updateCheckResult = updateManager.checkForUpdates()
 
         // If update is available, download it
         if (updateCheckResult != null && updateCheckResult.updateAvailable) {
             Logger.info("Update available: ${updateCheckResult.latestVersion.versionName}")
-            UpdateManager.downloadUpdate(updateCheckResult.latestVersion)
+            updateManager.downloadUpdate(updateCheckResult.latestVersion)
         }
 
         // Update last check time
         prefs.saveLastUpdateTime(now)
 
-        JobCompletion(jobId).run {
-            finish()
-            return false
-        }
+        jobFinished(null, false)
         return true
+    }
+
+    override fun onStopJob(params: JobParameters?): Boolean {
+        Logger.info("UpdateService stopped")
+        return false
     }
 
     override fun onInterrupt() {
         Logger.info("UpdateService interrupted")
+    }
+
+    @Suppress("DEPRECATION")
+    private fun jobFinished(params: JobParameters?, wantsReschedule: Boolean) {
+        if (params != null) {
+            jobFinished(params, wantsReschedule)
+        }
     }
 }

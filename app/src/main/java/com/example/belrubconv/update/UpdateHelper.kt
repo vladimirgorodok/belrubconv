@@ -90,9 +90,9 @@ object UpdateHelper {
             reader.close()
 
             val jsonObject = com.google.gson.JsonParser.parseString(json).asJsonObject
-            jsonObject.mapEntries { (key, value) ->
-                Log.d(TAG, "$key: ${value}")
-            }
+            // Log entries
+            Log.d(TAG, "Version: ${jsonObject.get("version")?.asString}")
+            Log.d(TAG, "Download URL: ${jsonObject.get("download_url")?.asString}")
 
             mapOf(
                 "version" to jsonObject.get("version")?.asString ?: "unknown",

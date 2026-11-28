@@ -1,16 +1,13 @@
-package com.example.belrubconv.update
+package com.example.belrubconv.ui
 
-import android.content.Context
-import android.net.Uri
 import android.os.Bundle
-import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.belrubconv.databinding.FragmentUpdateBinding
-import com.example.belrubconv.ui.UpdateViewModel
-import com.example.belrubconv.utils.Logger
 import com.example.belrubconv.update.UpdateManager
-import com.example.belrubconv.utils.DateUtils
-import kotlinx.coroutines.launch
+import com.example.belrubconv.utils.Logger
 
 class UpdateFragment : Fragment() {
 
@@ -29,25 +26,12 @@ class UpdateFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupUI()
-        observeViewModel()
     }
 
     private fun setupUI() {
-        binding.checkButton.setOnClickListener {
-            checkForUpdates()
-        }
-
-        binding.downloadButton.setOnClickListener {
-            downloadUpdate()
-        }
-
-        binding.installButton.setOnClickListener {
-            installUpdate()
-        }
-
-        binding.dismissButton.setOnClickListener {
-            requireActivity().onBackPressed()
-        }
+        binding.checkButton.setOnClickListener { checkForUpdates() }
+        binding.downloadButton.setOnClickListener { downloadUpdate() }
+        binding.installButton.setOnClickListener { installUpdate() }
     }
 
     private fun checkForUpdates() {
@@ -61,33 +45,29 @@ class UpdateFragment : Fragment() {
         if (updateResponse != null) {
             binding.updateStatusTextView.text = "Доступно обновление: ${updateResponse.latestVersion.versionName}"
             binding.updateStatusTextView.visibility = View.VISIBLE
-            binding.updateAvailableTextView.visibility = View.VISIBLE
-            binding.updateRequiredTextView.visibility = View.VISIBLE
-            binding.updateRequiredTextView.text = "Обновление обязательно"
+            binding.updateAvailableTextView.visibility = if (updateResponse.updateAvailable) View.VISIBLE else View.GONE
+            binding.updateRequiredTextView.visibility = if (updateResponse.updateRequired) View.VISIBLE else View.GONE
         } else {
             binding.updateStatusTextView.text = "Обновлений нет"
             binding.updateStatusTextView.visibility = View.VISIBLE
             binding.updateAvailableTextView.visibility = View.GONE
             binding.updateRequiredTextView.visibility = View.GONE
         }
+
+        binding.progressBar.visibility = View.GONE
+        binding.checkButton.isEnabled = true
     }
 
     private fun downloadUpdate() {
         val updateManager = UpdateManager(requireContext())
-        val latestVersion = updateManager.latestVersion
-
-        if (latestVersion == null) {
-            Logger.error("No latest version available")
-            return
-        }
-
-        Logger.info("Downloading update: ${latestVersion.versionName}")
         binding.progressBar.visibility = View.VISIBLE
         binding.downloadButton.isEnabled = false
 
-        updateManager.downloadUpdate(latestVersion)
-
-        binding.downloadProgressTextView.text = "Скачивание..."
+        updateManager.checkForUpdates()?.let { response ->
+            if (response.updateAvailable) {
+                updateManager.downloadUpdate(response.latestVersion)
+            }
+        }
     }
 
     private fun installUpdate() {
@@ -99,15 +79,10 @@ class UpdateFragment : Fragment() {
 
         binding.progressBar.visibility = View.GONE
         binding.installButton.isEnabled = false
-
-        Logger.info("Update installed successfully")
     }
 
     private fun observeViewModel() {
         // Placeholder for ViewModel integration
-        binding.checkButton.setOnClickListener {
-            checkForUpdates()
-        }
     }
 
     override fun onDestroyView() {
