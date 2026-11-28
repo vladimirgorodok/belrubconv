@@ -4,4 +4,4 @@
     android:minHeight="40dp"
     android:minWidth="110dp"
     android:updatePeriodMillis="3600000"
-    android:widgetCategory="home_screen|keyguard">
+    android:widgetCategory="home_screen|keyguard" />
