@@ -6,11 +6,9 @@ plugins {
 
 pluginManagement {
     repositories {
-        google {
-            mavenContent {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("androidx.*")
-            }
+        maven {
+            name = "Google Maven"
+            url = uri("https://dl.google.com/dl/android/maven2/")
         }
         mavenCentral()
         gradlePluginPortal()
