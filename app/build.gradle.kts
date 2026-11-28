@@ -87,4 +87,8 @@ dependencies {
 
     // WorkManager for periodic updates
     implementation("androidx.work:work-runtime-ktx:2.8.0")
+
+    // Material Design (for XML themes)
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
 }
