@@ -3,7 +3,12 @@ package com.example.belrubconv.utils
 sealed class Result<out T> {
     data class Success<out T>(val data: T) : Result<T>()
     data class Error(val exception: Exception) : Result<Nothing>()
-    
+
+    companion object {
+        fun <T> success(data: T): Result<T> = Success(data)
+        fun failure(exception: Exception): Result<Nothing> = Error(exception)
+    }
+
     fun fold(
         onSuccess: (T) -> Unit,
         onError: (Exception) -> Unit
