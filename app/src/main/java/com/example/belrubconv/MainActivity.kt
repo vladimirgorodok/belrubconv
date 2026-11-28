@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.example.belrubconv.databinding.ActivityMainBinding
-import com.example.belrubconv.reporting.CrashReporter
 import com.example.belrubconv.utils.Logger
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -17,8 +16,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         
         // Initialize crash reporter
-        CrashReporter.initialize(this)
-        
         Logger.info("BelRubConv app started")
         
         binding = ActivityMainBinding.inflate(layoutInflater)

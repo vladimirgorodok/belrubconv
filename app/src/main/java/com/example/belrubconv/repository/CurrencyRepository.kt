@@ -28,7 +28,8 @@ class CurrencyRepository(private val context: android.content.Context) {
                     Result.success(cachedRate)
                 } else {
                     // Fetch from API
-                    val response = apiService.getExchangeRate("RUB")
+                    val call = apiService.getExchangeRate("RUB")
+                    val response = call.execute()
                     if (response.isSuccessful && response.body() != null) {
                         val rate = response.body()!!.Cur_OfficialRate
                         // Save to database

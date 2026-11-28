@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.example.belrubconv.R
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
@@ -47,7 +48,7 @@ class CameraFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val view = inflater.inflate(R.layout.fragment_camera, container, false)
-        previewView = view.findViewById(R.id.previewView)
+        previewView = view.findViewById<PreviewView>(R.id.previewView)
         cameraExecutor = Executors.newSingleThreadExecutor()
         return view
     }

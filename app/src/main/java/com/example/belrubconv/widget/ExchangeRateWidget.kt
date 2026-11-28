@@ -12,7 +12,6 @@ import kotlinx.coroutines.*
 class ExchangeRateWidget : AppWidgetProvider() {
     
     private val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val repository = CurrencyRepository()
     
     override fun onUpdate(
         context: Context,
@@ -31,6 +30,7 @@ class ExchangeRateWidget : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
+        val repository = CurrencyRepository(context)
         repository.getExchangeRate().fold(
             onSuccess = { rate ->
                 for (appWidgetId in appWidgetIds) {

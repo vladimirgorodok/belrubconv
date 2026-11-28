@@ -1,15 +1,16 @@
 package com.example.belrubconv.viewmodel
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.belrubconv.repository.CurrencyRepository
 import kotlinx.coroutines.launch
 import java.text.DecimalFormat
 
-class CurrencyViewModel : ViewModel() {
-    private val repository = CurrencyRepository()
+class CurrencyViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = CurrencyRepository(application)
     
     private val _exchangeRate = MutableLiveData<Double>()
     val exchangeRate: LiveData<Double> = _exchangeRate

@@ -92,7 +92,7 @@ class UpdateActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        val updateHelper = UpdateHelper()
+        val updateHelper = UpdateHelper
         val apkFile = updateHelper.getDownloadedFile(this)
         apkFile?.delete()
     }

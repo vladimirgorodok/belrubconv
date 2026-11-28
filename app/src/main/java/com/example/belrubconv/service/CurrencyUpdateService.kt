@@ -1,8 +1,10 @@
 package com.example.belrubconv.service
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
@@ -15,7 +17,7 @@ import kotlinx.coroutines.*
 class CurrencyUpdateService : Service() {
     
     private val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val repository = CurrencyRepository()
+    private val repository = CurrencyRepository(this)
     
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Logger.info("CurrencyUpdateService started")
@@ -43,7 +45,7 @@ class CurrencyUpdateService : Service() {
         )
     }
     
-    private fun createNotification(): NotificationCompat.Builder {
+    private fun createNotification(): Notification {
         val channelId = "currency_update_channel"
         
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

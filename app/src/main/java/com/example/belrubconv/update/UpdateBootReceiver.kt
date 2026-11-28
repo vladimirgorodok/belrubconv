@@ -11,7 +11,7 @@ class UpdateBootReceiver : BroadcastReceiver() {
         Logger.info("UpdateBootReceiver triggered")
 
         // Schedule periodic updates using WorkManager
-        val scheduler = UpdateScheduler()
-        scheduler.schedule(context)
+        val scheduler = UpdateScheduler(context)
+        scheduler.schedulePeriodicUpdateChecks()
     }
 }
