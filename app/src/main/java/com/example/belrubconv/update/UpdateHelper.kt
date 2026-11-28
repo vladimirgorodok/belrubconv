@@ -116,7 +116,6 @@ object UpdateHelper {
                 "changelog" to changelog,
                 "force_update" to forceUpdate
             )
-            )
         } catch (e: Exception) {
             Log.e(TAG, "Error getting update info", e)
             null
