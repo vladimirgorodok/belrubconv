@@ -10,29 +10,29 @@ class UpdateCheckWorker(
     appContext: Context,
     workerParams: WorkerParameters
 ) : Worker(appContext, workerParams) {
-    
-    private val updateManager = UpdateManager(appContext)
-    
+
+    private val updateManager = UpdateManager(applicationContext)
+
     override fun doWork(): Result {
         return try {
             Logger.info("Starting scheduled update check")
-            
+
             val updateResponse = updateManager.checkForUpdates()
-            
+
             if (updateResponse?.updateAvailable == true) {
                 Logger.info("Update available: ${updateResponse.latestVersion.versionName}")
-                
+
                 // Show notification about available update
                 NotificationUtils.showRateUpdateNotification(
-                    appContext,
+                    applicationContext,
                     0.0 // Placeholder, would be actual rate in real app
                 )
-                
+
                 // Download update if required
                 if (updateResponse.updateRequired) {
                     updateManager.downloadUpdate(updateResponse.latestVersion)
                 }
-                
+
                 Result.success()
             } else {
                 Logger.info("No updates available")

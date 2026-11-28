@@ -91,21 +91,33 @@ object UpdateHelper {
             val json = reader.readText()
             reader.close()
 
-            val jsonObject = com.google.gson.JsonParser.parseString(json).asJsonObject
-            // Log entries
-            Log.d(TAG, "Version: ${jsonObject.get("version")?.asString}")
-            Log.d(TAG, "Download URL: ${jsonObject.get("download_url")?.asString}")
+            val reader2 = com.google.gson.stream.JsonReader(reader.bufferedReader())
+            reader2.beginObject()
+            var version = "unknown"
+            var downloadUrl = ""
+            var changelog = ""
+            var forceUpdate = "false"
+            while (reader2.hasNext()) {
+                val name = reader2.nextName()
+                when (name) {
+                    "version" -> version = reader2.nextString()
+                    "download_url" -> downloadUrl = reader2.nextString()
+                    "changelog" -> changelog = reader2.nextString()
+                    "force_update" -> forceUpdate = reader2.nextString()
+                    else -> reader2.skipValue()
+                }
+            }
+            reader2.endObject()
+            reader2.close()
 
-            val version = jsonObject.get("version")?.takeIf { it.isJsonPrimitive }?.asString ?: "unknown"
-            val downloadUrl = jsonObject.get("download_url")?.takeIf { it.isJsonPrimitive }?.asString ?: ""
-            val changelog = jsonObject.get("changelog")?.takeIf { it.isJsonPrimitive }?.asString ?: ""
-            val forceUpdate = jsonObject.get("force_update")?.takeIf { it.isJsonPrimitive }?.asString ?: "false"
+            Log.d(TAG, "Version: $version, URL: $downloadUrl")
 
             mapOf(
                 "version" to version,
                 "download_url" to downloadUrl,
                 "changelog" to changelog,
                 "force_update" to forceUpdate
+            )
             )
         } catch (e: Exception) {
             Log.e(TAG, "Error getting update info", e)
