@@ -1,36 +1,36 @@
-# BelRubConv Release Notes
+# BelRubConv — заметки к выпуску
 
-## Version: 1.0.0 (Initial Release)
+## Версия: 1.0.0 (первый выпуск)
 
-### New Features
+### Новые возможности
 
-- **📷 Camera Scanning**: Scan price tags in Belarusian stores using the device camera
-- **💱 Real-time Currency Conversion**: Automatically convert BYN to RUB using NBRB exchange rates
-- **🔧 Currency Converter**: Dedicated tab for manual currency conversion
-- **🔄 Update System**: Automatic version checking and APK download/installation
-- **📱 Thematic UI**: Custom icon and style with dark/light theme support
+- **📷 Сканирование камерой**: распознавание ценников в белорусских магазинах с помощью камеры устройства
+- **💱 Конвертация в реальном времени**: автоматический перевод BYN → RUB по актуальному курсу Национального банка РБ
+- **🔧 Конвертер валют**: отдельная вкладка для ручной конвертации
+- **🔄 Система обновлений**: автоматическая проверка версий и загрузка/установка APK
+- **📱 Тематический интерфейс**: собственный стиль и иконка, поддержка тёмной и светлой темы
 
-### Technical Details
+### Технические детали
 
-- **Platform**: Android 21+ (API 34)
-- **Framework**: Kotlin + Android Jetpack
-- **Camera**: CameraX
-- **Text Recognition**: ML Kit
-- **Currency API**: Retrofit + National Bank of Belarus
+- **Платформа**: Android 21+ (API 34)
+- **Стек**: Kotlin + Android Jetpack
+- **Камера**: CameraX
+- **Распознавание текста**: ML Kit
+- **Курсы валют**: Retrofit + Национальный банк Республики Беларусь
 
-### Installation
+### Установка
 
-1. Download the APK file
-2. Enable "Install from unknown sources" in Android settings
-3. Open the APK file on your device
-4. Grant camera and internet permissions
+1. Скачайте файл APK
+2. Разрешите установку из неизвестных источников в настройках Android
+3. Откройте APK-файл на устройстве
+4. Предоставьте разрешения на камеру и интернет
 
-### Known Issues
+### Известные ограничения
 
-- Camera permissions must be granted manually on first launch
-- Exchange rate requires active internet connection
-- ML Kit model file needs to be downloaded separately
+- При первом запуске нужно вручную выдать разрешение на камеру
+- Для получения курса требуется подключение к интернету
+- Модель ML Kit загружается отдельно
 
-### Changelog
+### История изменений
 
-No previous releases.
+Предыдущих выпусков не было.
