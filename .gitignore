@@ -56,9 +56,11 @@ google-services.json
 # Android Profiler
 *.prof
 
-# End-to-end test files
+# End-to-end test files (source sets are tracked via explicit !)
 androidTest/
 test/
+!app/src/test/
+!app/src/androidTest/
 
 # UI test files
 androidTest/
@@ -96,3 +98,5 @@ temp/
 # Project specific
 app/src/main/assets/models/
 app/src/main/assets/custom_text_recognition.tflite
+# Kotlin build cache
+.kotlin/

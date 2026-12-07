@@ -15,7 +15,7 @@
         <!-- Customize your theme here. -->
     </style>
 
-    <style name="Theme.BelRubConv.NoActionBar">
+    <style name="Theme.BelRubConv.NoActionBar" parent="Theme.BelRubConv">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>

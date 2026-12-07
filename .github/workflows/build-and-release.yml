@@ -14,124 +14,56 @@ on:
         options:
           - debug
           - release
-      sign_apk:
-        description: 'Подписать APK'
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: write
 
 env:
   APP_NAME: BelRubConv
-  ANDROID_SDK_VERSION: '35.0.0'
   JAVA_VERSION: '17'
 
 jobs:
-  validate:
-    name: Проверка структуры проекта
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Проверка файлов проекта
-        run: |
-          echo "=== Обязательные файлы ==="
-          files=(
-            "app/build.gradle.kts"
-            "app/src/main/AndroidManifest.xml"
-            "app/src/main/java/com/example/belrubconv/MainActivity.kt"
-            "app/src/main/java/com/example/belrubconv/update/UpdateManager.kt"
-            "app/src/main/java/com/example/belrubconv/update/UpdateActivity.kt"
-            "app/src/main/java/com/example/belrubconv/ui/SettingsFragment.kt"
-            "app/src/main/java/com/example/belrubconv/widget/ExchangeRateWidget.kt"
-            "settings.gradle.kts"
-            "build.gradle.kts"
-          )
-          all_ok=true
-          for f in "${files[@]}"; do
-            if [ -f "$f" ]; then
-              echo "✓ $f"
-            else
-              echo "✗ $f ОТСУТСТВУЕТ"
-              all_ok=false
-            fi
-          done
-          if [ "$all_ok" = false ]; then
-            exit 1
-          fi
-          echo ""
-          echo "Все обязательные файлы на месте!"
-
   build:
     name: Сборка APK
-    needs: validate
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
-    
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Установка Java ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: 'temurin'
           cache: 'gradle'
-      
-      - name: Установка Android SDK
-        run: |
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install "build-tools;35.0.0" "platforms;android-36" 2>&1 || true
-      
-      - name: Настройка Google Maven (init-скрипт)
-        run: |
-          mkdir -p ~/.gradle/init.d
-          cat > ~/.gradle/init.d/plugin-repos.gradle << 'EOF'
-          import org.gradle.api.initialization.Settings
-          import org.gradle.api.invocation.Gradle
-          
-          settingsEvaluated { settings ->
-              settings.pluginManagement {
-                  repositories {
-                      maven { url 'https://dl.google.com/dl/android/maven2/' }
-                      mavenCentral()
-                      gradlePluginPortal()
-                  }
-              }
-          }
-          EOF
-          echo "Init-скрипт создан"
-      
-      - name: Сборка и подпись APK
+
+      - name: Сборка release APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease
+          ./gradlew :app:assembleRelease :app:testDebugUnitTest
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'belrubconv123' }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'belrubconv' }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'belrubconv123' }}
-      
+
       - name: Поиск APK
         id: find_apk
         run: |
-          APK_PATH=$(find app/build -name "*.apk" -type f 2>/dev/null | head -1)
-          echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" -type f 2>/dev/null | head -1)
           if [ -z "$APK_PATH" ]; then
             echo "APK не найден!" >&2
             exit 1
           fi
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
           echo "Найден APK: $APK_PATH"
-      
+
       - name: Загрузка APK (артефакт)
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.APP_NAME }}-${{ github.event.inputs.build_type || 'release' }}.apk
+          name: ${{ env.APP_NAME }}-${{ github.ref_name }}.apk
           path: ${{ steps.find_apk.outputs.apk_path }}
           if-no-files-found: error
-      
+
       - name: Создание релиза
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2

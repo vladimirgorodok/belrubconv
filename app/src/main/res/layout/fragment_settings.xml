@@ -1,162 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/settingsTitle"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Настройки"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:id="@+id/settingsUpdateLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Проверка обновлений"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="20dp"/>
+        <TextView
+            android:id="@+id/settingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Настройки"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/updateStatusTextView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Последняя проверка: ---"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsUpdateLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <TextView
+            android:id="@+id/settingsUpdateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Проверка обновлений"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/settingsAutoUpdateLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Автоматические проверки обновлений:"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/updateStatusTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="20dp"/>
+        <TextView
+            android:id="@+id/updateStatusTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Последняя проверка: ---"
+            android:textSize="14sp" />
 
-    <Switch
-        android:id="@+id/autoUpdateSwitch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:checked="true"
-        app:thumbTint="@color/purple_200"
-        app:trackTint="@color/teal_200"
-        app:layout_constraintTop_toBottomOf="@id/settingsAutoUpdateLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <TextView
+            android:id="@+id/settingsAutoUpdateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Автоматические проверки обновлений"
+            android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/settingsAutoUpdateText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Включить автоматические проверки"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/autoUpdateSwitch"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <Switch
+            android:id="@+id/autoUpdateSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:checked="true" />
 
-    <TextView
-        android:id="@+id/settingsWifiOnlyLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Только Wi-Fi обновления:"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsAutoUpdateLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <TextView
+            android:id="@+id/settingsWifiOnlyLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Только Wi-Fi обновления"
+            android:textSize="16sp" />
 
-    <Switch
-        android:id="@+id/wifiOnlySwitch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:checked="false"
-        app:thumbTint="@color/purple_200"
-        app:trackTint="@color/teal_200"
-        app:layout_constraintTop_toBottomOf="@id/settingsWifiOnlyLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <Switch
+            android:id="@+id/wifiOnlySwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:checked="false" />
 
-    <TextView
-        android:id="@+id/settingsWifiOnlyText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Только обновления по Wi-Fi"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/wifiOnlySwitch"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <TextView
+            android:id="@+id/settingsLastUpdateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Последняя проверка"
+            android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/settingsLastUpdateLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Последняя проверка:"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsWifiOnlyLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <TextView
+            android:id="@+id/settingsLastUpdateTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="---"
+            android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/settingsLastUpdateTextView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="---"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/settingsLastUpdateLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <Button
+            android:id="@+id/checkUpdatesButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Проверить обновления" />
 
-    <Button
-        android:id="@+id/checkUpdatesButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Проверить обновления"
-        app:layout_constraintTop_toBottomOf="@id/settingsLastUpdateLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <Button
+            android:id="@+id/manualCheckButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Проверить вручную" />
 
-    <Button
-        android:id="@+id/manualCheckButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Проверить вручную"
-        app:layout_constraintTop_toBottomOf="@id/checkUpdatesButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <Button
+            android:id="@+id/dismissButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Закрыть" />
 
-    <Button
-        android:id="@+id/dismissButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Закрыть"
-        app:layout_constraintTop_toBottomOf="@id/manualCheckButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"
-        android:textColor="@color/purple_500"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>

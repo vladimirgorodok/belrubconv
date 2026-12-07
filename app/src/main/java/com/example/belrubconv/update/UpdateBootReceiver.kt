@@ -8,10 +8,12 @@ import com.example.belrubconv.utils.Logger
 class UpdateBootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        Logger.info("UpdateBootReceiver triggered")
-
-        // Schedule periodic updates using WorkManager
-        val scheduler = UpdateScheduler(context)
-        scheduler.schedulePeriodicUpdateChecks()
+        when (intent?.action) {
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED -> {
+                Logger.info("UpdateBootReceiver: ${intent.action}")
+                UpdateScheduler(context).schedulePeriodicUpdateChecks()
+            }
+        }
     }
 }

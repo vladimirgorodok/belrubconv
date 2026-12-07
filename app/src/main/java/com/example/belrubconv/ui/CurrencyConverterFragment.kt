@@ -7,17 +7,18 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
 import com.example.belrubconv.R
 import com.example.belrubconv.databinding.FragmentCurrencyConverterBinding
 import com.example.belrubconv.viewmodel.CurrencyViewModel
-import kotlinx.coroutines.launch
 import java.text.DecimalFormat
 
 class CurrencyConverterFragment : Fragment() {
+
     private var _binding: FragmentCurrencyConverterBinding? = null
     private val binding get() = _binding!!
     private val viewModel: CurrencyViewModel by viewModels()
+
+    private val resultFormat = DecimalFormat("#,##0.00")
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,18 +31,17 @@ class CurrencyConverterFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        
         setupUI()
         observeViewModel()
-        
-        // Load exchange rate when fragment is created
         viewModel.loadExchangeRate()
     }
 
     private fun setupUI() {
         binding.convertButton.setOnClickListener {
-            val amount = binding.amountEditText.text.toString().toDoubleOrNull()
-            if (amount != null) {
+            val amount = binding.amountEditText.text.toString()
+                .replace(',', '.')
+                .toDoubleOrNull()
+            if (amount != null && amount > 0) {
                 viewModel.convertCurrency(amount)
             } else {
                 Toast.makeText(requireContext(), "Введите корректную сумму", Toast.LENGTH_SHORT).show()
@@ -56,7 +56,7 @@ class CurrencyConverterFragment : Fragment() {
 
     private fun observeViewModel() {
         viewModel.exchangeRate.observe(viewLifecycleOwner) { rate ->
-            binding.rateTextView.text = "1 BYN = $rate RUB"
+            binding.rateTextView.text = "1 BYN = ${resultFormat.format(rate)} RUB"
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
@@ -66,18 +66,13 @@ class CurrencyConverterFragment : Fragment() {
         }
 
         viewModel.error.observe(viewLifecycleOwner) { error ->
-            if (error != null) {
-                binding.errorTextView.text = error
-                binding.errorTextView.visibility = View.VISIBLE
-                binding.retryButton.visibility = View.VISIBLE
-            } else {
-                binding.errorTextView.visibility = View.GONE
-                binding.retryButton.visibility = View.GONE
-            }
+            binding.errorTextView.text = error
+            binding.errorTextView.visibility = if (error.isNullOrBlank()) View.GONE else View.VISIBLE
+            binding.retryButton.visibility = if (error.isNullOrBlank()) View.GONE else View.VISIBLE
         }
 
         viewModel.convertedAmount.observe(viewLifecycleOwner) { convertedAmount ->
-            binding.resultTextView.text = "Результат: $convertedAmount RUB"
+            binding.resultTextView.text = "Результат: ${resultFormat.format(convertedAmount)} RUB"
             binding.resultTextView.visibility = View.VISIBLE
         }
     }

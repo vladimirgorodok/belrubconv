@@ -1,162 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/updateTitle"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Обновление приложения"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:id="@+id/updateStatusTextView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Проверка обновлений..."
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/updateTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <TextView
+            android:id="@+id/updateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Обновление приложения"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/updateStatusTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp"/>
+        <TextView
+            android:id="@+id/updateStatusTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Проверка ещё не выполнялась"
+            android:textSize="14sp" />
 
-    <Button
-        android:id="@+id/checkButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Проверить обновления"
-        app:layout_constraintTop_toBottomOf="@id/updateStatusTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/updateCurrentVersion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Текущая версия: 1.0.0"
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/checkButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <Button
+            android:id="@+id/checkButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/check_for_updates" />
 
-    <TextView
-        android:id="@+id/updateLatestVersion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Доступная версия: 1.0.0"
-        android:textSize="14sp"
-        android:textColor="@color/red_error"
-        app:layout_constraintTop_toBottomOf="@id/updateCurrentVersion"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <TextView
+            android:id="@+id/updateCurrentVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Текущая версия: —"
+            android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/updateAvailableTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Обновление доступно"
-        android:textSize="14sp"
-        android:textColor="@color/purple_500"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/updateLatestVersion"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <TextView
+            android:id="@+id/updateLatestVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Доступная версия: —"
+            android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/updateRequiredTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Обновление обязательно"
-        android:textSize="14sp"
-        android:textColor="@color/red_error"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/updateAvailableTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
+        <TextView
+            android:id="@+id/updateAvailableTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/update_available"
+            android:textColor="@color/green_success"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
-    <Button
-        android:id="@+id/downloadButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Скачать обновление"
-        app:layout_constraintTop_toBottomOf="@id/updateRequiredTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <TextView
+            android:id="@+id/updateRequiredTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/update_required"
+            android:textColor="@color/red_error"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/downloadProgress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Скачивание..."
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/downloadButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <Button
+            android:id="@+id/downloadButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/download_update"
+            android:enabled="false" />
 
-    <Button
-        android:id="@+id/installButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Установить обновление"
-        app:layout_constraintTop_toBottomOf="@id/downloadProgress"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <Button
+            android:id="@+id/installButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/install_update"
+            android:enabled="false" />
 
-    <TextView
-        android:id="@+id/installProgress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Установка..."
-        android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/installButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        <Button
+            android:id="@+id/checkUpdatesButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
-    <Button
-        android:id="@+id/checkUpdatesButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Проверить обновления"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/installProgress"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        <Button
+            android:id="@+id/dismissButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Закрыть" />
 
-    <Button
-        android:id="@+id/dismissButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Закрыть"
-        app:layout_constraintTop_toBottomOf="@id/checkUpdatesButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>

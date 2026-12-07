@@ -44,15 +44,36 @@ class ExchangeRateDatabaseHelper(context: Context) :
             "$COLUMN_TIMESTAMP DESC",
             "1"
         )
-        
+
         var rate: Double? = null
         if (cursor.moveToFirst()) {
             rate = cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_RATE))
         }
         cursor.close()
-        
+
         Logger.debug("Latest exchange rate: $rate")
         return rate
+    }
+
+    fun getLatestExchangeRateTimestamp(): Long {
+        val db = this.readableDatabase
+        val cursor = db.query(
+            TABLE_EXCHANGE_RATES,
+            arrayOf(COLUMN_TIMESTAMP),
+            null,
+            null,
+            null,
+            null,
+            "$COLUMN_TIMESTAMP DESC",
+            "1"
+        )
+
+        var timestamp = 0L
+        if (cursor.moveToFirst()) {
+            timestamp = cursor.getLong(cursor.getColumnIndexOrThrow(COLUMN_TIMESTAMP))
+        }
+        cursor.close()
+        return timestamp
     }
 
     fun getExchangeRatesForPeriod(hours: Int): List<ExchangeRate> {

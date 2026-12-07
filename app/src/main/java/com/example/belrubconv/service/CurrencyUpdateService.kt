@@ -35,7 +35,6 @@ class CurrencyUpdateService : Service() {
         repository.getExchangeRate().fold(
             onSuccess = { rate ->
                 Logger.info("Exchange rate updated: $rate")
-                // Save rate to preferences or database
                 stopSelf()
             },
             onFailure = { error ->
